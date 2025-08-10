@@ -1,4 +1,7 @@
 <configuration>
+    <!-- ✅ Only allow logs from your application -->
+    <logger name="com.as30if.WebAppSecurity" level="DEBUG" />
+
     <appender name = "myConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <pattern>

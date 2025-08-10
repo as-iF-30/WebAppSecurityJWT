@@ -16,7 +16,7 @@ public class WebAppSecurityApplication {
 
 		ConfigurableApplicationContext context = SpringApplication.run(WebAppSecurityApplication.class, args);
 		ConfigurableEnvironment environment = context.getEnvironment(); //to get the environment
-		System.out.println(environment.getActiveProfiles()[0]);
+		//System.out.println(environment.getActiveProfiles()[0]);
 	}
 
 	@Bean //to use external restapis
