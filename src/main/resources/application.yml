@@ -2,15 +2,15 @@ weather:
   api:
     key: ${WEATHER_API_KEY}
 spring:
-  security:
-    oauth2:
-      client:
-        registration:
-          google:
-            client-id: ${GOOGLE_CLIENT_ID}
-            client-secret: ${GOOGLE_CLIENT_SECRET}
-  main:
-    allow-circular-references: true
+#  security:
+#    oauth2:
+#      client:
+#        registration:
+#          google:
+#            client-id: ${GOOGLE_CLIENT_ID}
+#            client-secret: ${GOOGLE_CLIENT_SECRET}
+#  main:
+#    allow-circular-references: true
   server:
     port: ${SERVER_PORT}
     servlet:
@@ -36,27 +36,27 @@ spring:
           auth: true
           starttls:
             enable: true
-  kafka:
-    bootstrap-servers: ${KAFKA_SERVERS} #if multiple put comma seprated
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-    consumer:
-      group-id: weekly-sentiment-group
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-      properties:
-        spring:
-          json:
-            trusted:
-              packages: net.engineeringdigest.journalApp.model #* you can pass all
-    properties:
-      security:
-        protocol: SASL_SSL #encrypted data Simple authetication and security layer #ssl - data is going encryptes
-      sasl:
-        mechanism: PLAIN #user and pswd are in simple text
-        jaas:
-          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='X' password='X';
-      session:
-        timeout:
-          ms: 45000
+#  kafka:
+#    bootstrap-servers: ${KAFKA_SERVERS} #if multiple put comma seprated
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+#    consumer:
+#      group-id: weekly-sentiment-group
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      properties:
+#        spring:
+#          json:
+#            trusted:
+#              packages: net.engineeringdigest.journalApp.model #* you can pass all
+#    properties:
+#      security:
+#        protocol: SASL_SSL #encrypted data Simple authetication and security layer #ssl - data is going encryptes
+#      sasl:
+#        mechanism: PLAIN #user and pswd are in simple text
+#        jaas:
+#          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='X' password='X';
+#      session:
+#        timeout:
+#          ms: 45000
